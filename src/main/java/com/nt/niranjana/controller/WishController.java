@@ -19,14 +19,14 @@ public class WishController
 	{
 		int hour  = calendar.get(Calendar.HOUR_OF_DAY);
 		System.out.println("WishController:wishMethod..");
-		if(hour<12)
-			return "Good Morning Baby";
-		else if(hour>12 || hour<16)
-			return "Good AfterNoon Baby";
-		else if(hour>16 || hour<20)
-			return "Good Evenning Baby";
+		if(hour < 12)
+		    return "Good Morning Baby";
+		else if(hour >= 12 && hour < 16)
+		    return "Good Afternoon Baby";
+		else if(hour >= 16 && hour < 20)
+		    return "Good Evening Baby";
 		else
-			return "Good Night Baby";
+		    return "Good Night Baby";
 	}
 
 }

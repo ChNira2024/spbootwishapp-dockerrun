@@ -1,0 +1,58 @@
+EXPLANATION
+-----------------
+Source (left side)
+target/SpBootWishAp-DockerRun-0.0.1-SNAPSHOT.jar
+→ Your actual JAR file created by Maven
+Destination (right side)
+app.jar→ The name you are giving inside the container
+
+===========================================
+Q) What does  "docker build -t wish-app ." mean?
+it mean	s it create image inside container with name "wish-app"
+Q) What does -p 3456:2424 mean?
+docker run -p 3456:2424 wish-app .
+👉 Format:  HOST_PORT : CONTAINER_PORT
+So: 8080 (your system) : 2424 (inside container)
+👉 -p means “port mapping” (or publish port)
+=>dot . means all files read from current directory(where pom .xml present)
+Note: In project srerver.port=2424 it means inside docker container it will run in port 2424 but we can access it outside using our own port i.e 3456
+
+TO START APPLICATION INSIDE DOCKER::-
+--------------------------------------------------
+=>Go to project folder where pom.xml file present...Then execute below commad...
+C:\Workspace2\docker\spbootwishapp-dockerrun>mvn clean package
+C:\Workspace2\docker\spbootwishapp-dockerrun>docker build -t wish-app .
+C:\Workspace2\docker\spbootwishapp-dockerrun>docker run -d -p 3456:2424 wish-app .
+
+How to access?
+In postman/Browser: http://localhost:3456/wish/msg
+👉 Even though inside container it's 2424
+👉 Outside you use 3456
+
+========================================================
+If any Modification happens, Then How to Stop and Stop it again ? 
+Step 1: Stop container (if running)
+		docker ps
+		docker stop <container_id>
+Step 2: Remove container
+		docker rm <container_id>
+Step 3: Remove old image
+		docker rmi wish-app
+C:\Users\niran>docker ps
+CONTAINER ID   IMAGE      COMMAND                  CREATED         STATUS         PORTS                                         NAMES
+c4af53149f15   wish-app   "java -jar SpBootWis…"   6 minutes ago   Up 6 minutes   0.0.0.0:3456->2424/tcp, [::]:3456->2424/tcp   boring_germain
+
+C:\Users\niran>docker stop c4af53149f15
+c4af53149f15
+
+C:\Users\niran>docker rm c4af53149f15
+c4af53149f15
+
+C:\Users\niran>docker rmi wish-app
+Untagged: wish-app:latest
+Deleted: sha256:fab83220b29b40be6bbf6e66bfd7e9cc73307ec843e27f03c1ce02cdaaf3f4c7
+
+=>Then do the same again..
+mvn clean package
+docker build -t wish-app .
+docker run -d -p 3456:2424 wish-app .
